@@ -49,6 +49,18 @@ The device connects via **SPI** or **I2C**.
 | Device reload | Driver reinit with parameter changes | [Devlink](Devlink) |
 | Platform configuration | Pin configuration and labeling from DT or ACPI | [Platform Configuration](Platform-Configuration) |
 
+## Features by Kernel Version
+
+| Version | Features |
+|---------|----------|
+| 6.17 | Initial driver, DPLL device and pin registration, manual and automatic mode, pin priority, pin frequency, embedded sync, phase offset, phase offset monitor, phase adjustment, fractional frequency offset |
+| 6.18 | Devlink info, firmware flash update, device reload, phase offset averaging factor, clock ID parameter |
+| 6.19 | Phase adjustment granularity |
+| 7.0 | Device mode setting (switch between automatic/manual), MUX pin type, ACPI support |
+| 7.1 | Die temperature reporting, frequency monitoring, reference sync pairs, runtime DPLL channel count detection |
+| 7.2 | Pin operational state reporting, per-pin FFO |
+| 7.3 | NCO virtual input pin |
+
 ## Kernel Configuration
 
 Enable the driver with:
@@ -86,3 +98,8 @@ become visible through the `dpll` tool:
 ```
 
 See the individual wiki pages for detailed configuration.
+
+## Reporting Issues
+
+To report issues in the Wiki please send an email to
+[ivecera@redhat.com](mailto:ivecera@redhat.com).
