@@ -47,7 +47,7 @@ The device connects via **SPI** or **I2C**.
 | Device info | ASIC ID, revision, firmware version via devlink | [Devlink](Devlink) |
 | Firmware update | Full firmware flash via devlink | [Devlink](Devlink) |
 | Device reload | Driver reinit with parameter changes | [Devlink](Devlink) |
-| Device tree | Pin configuration and labeling from DT | [Device Tree](Device-Tree) |
+| Platform configuration | Pin configuration and labeling from DT or ACPI | [Platform Configuration](Platform-Configuration) |
 
 ## Kernel Configuration
 
