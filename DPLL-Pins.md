@@ -17,7 +17,7 @@ All `dpll pin` commands require root privileges (`CAP_NET_ADMIN`).
 | `mux` | Multiplexed signal |
 
 Pin types are set from the device tree `connection-type` property. See
-[Device Tree](Device-Tree) for details.
+[Platform Configuration](Platform-Configuration) for details.
 
 ## Pin Direction
 
