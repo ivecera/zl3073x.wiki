@@ -76,8 +76,8 @@ millidegrees Celsius:
 ```
 # dpll device show id 0
   ...
-  temp 45000
+  temp 45.500 C
 ```
 
-This indicates 45.0 C. Temperature readout is available only on chip
-variants with the `DIE_TEMP` capability. Other variants omit this attribute.
+Temperature readout is available only on chip variants with the `DIE_TEMP`
+capability. Other variants omit this attribute.
