@@ -49,18 +49,21 @@ If a `label` property is set in the device tree, it appears as
 
 ## Pin State
 
-Pin state controls whether a pin participates in reference selection:
+Pin state controls whether a pin participates in reference selection.
+The valid states depend on the DPLL operating mode:
 
-| State | Description |
-|-------|-------------|
-| `connected` | Actively used as the DPLL input reference |
-| `disconnected` | Not considered for reference selection |
-| `selectable` | Eligible for automatic selection (automatic mode only) |
+| State | Mode | Description |
+|-------|------|-------------|
+| `connected` | manual only | Explicitly selected as the active DPLL input reference |
+| `disconnected` | both | Not considered for reference selection |
+| `selectable` | automatic only | Eligible for automatic selection by hardware |
 
 ### Automatic Mode
 
 In automatic mode, set pins to `selectable` or `disconnected`. The hardware
-picks the highest-priority valid input:
+picks the highest-priority valid input. The `connected` state cannot be set
+by the user in this mode; it is reported by hardware for the currently
+active reference.
 
 ```
 # dpll pin set id 0 parent-device id 0 state selectable
@@ -70,10 +73,17 @@ picks the highest-priority valid input:
 ### Manual Mode
 
 In manual mode, set exactly one pin to `connected` to select it as the
-active reference:
+active reference. The `selectable` state is not used in this mode.
 
 ```
 # dpll pin set id 0 parent-device id 0 state connected
+```
+
+If the currently active pin is set to `disconnected`, the DPLL transitions
+to freerun mode since no input reference remains selected:
+
+```
+# dpll pin set id 0 parent-device id 0 state disconnected
 ```
 
 ## Priority
