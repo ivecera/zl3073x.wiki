@@ -248,10 +248,26 @@ Set the DPLL to manual mode and connect the NCO pin:
 
 ### Exiting NCO Mode
 
-Disconnect the NCO pin and restore the desired mode:
+There are three ways to leave NCO mode:
+
+**1. Disconnect the NCO pin** — the DPLL transitions to freerun (remains
+in manual mode, no input reference selected):
 
 ```
 # dpll pin set id 30 parent-device id 0 state disconnected
+```
+
+**2. Connect a different input pin** — the DPLL starts tracking the
+selected reference, the NCO pin is implicitly disconnected:
+
+```
+# dpll pin set id 0 parent-device id 0 state connected
+```
+
+**3. Switch to automatic mode** — the hardware takes over reference
+selection based on configured priorities:
+
+```
 # dpll device set id 0 mode automatic
 ```
 
