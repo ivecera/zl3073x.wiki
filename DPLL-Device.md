@@ -10,23 +10,44 @@ All `dpll device` commands require root privileges (`CAP_NET_ADMIN`).
 
 ```
 # dpll device show
-device:
-  id 0 module-name zl3073x type pps clock-id 0x008063fffe3a1234 \
-    mode automatic lock-status locked-ho-acq
-  id 1 module-name zl3073x type eec clock-id 0x008063fffe3a1234 \
-    mode automatic lock-status locked
+device id 0:
+  module-name: zl3073x
+  mode: automatic
+  clock-id: 7278793238302745144
+  type: pps
+  lock-status: locked-ho-acq
+  temp: 45.500 C
+  mode-supported: manual automatic
+  phase-offset-monitor: disable
+  phase-offset-avg-factor: 2
+  frequency-monitor: enable
+device id 1:
+  module-name: zl3073x
+  mode: automatic
+  clock-id: 7278793238302745144
+  type: eec
+  lock-status: locked
+  temp: 45.500 C
+  mode-supported: manual automatic
+  phase-offset-monitor: disable
+  phase-offset-avg-factor: 2
+  frequency-monitor: disable
 ```
 
 Each device reports:
 
 | Attribute | Description |
 |-----------|-------------|
-| `id` | System-unique device identifier |
 | `module-name` | Kernel module (`zl3073x`) |
-| `type` | `pps` (Pulse-Per-Second) or `eec` (Ethernet Equipment Clock), set from device tree |
-| `clock-id` | 64-bit clock identity (configurable via [devlink parameter](Devlink#clock-id-parameter)) |
 | `mode` | Current operating mode |
+| `clock-id` | 64-bit clock identity (configurable via [devlink parameter](Devlink#clock-id-parameter)) |
+| `type` | `pps` (Pulse-Per-Second) or `eec` (Ethernet Equipment Clock), set from device tree |
 | `lock-status` | Current lock state |
+| `temp` | Die temperature in C (select variants only) |
+| `mode-supported` | Available modes (`manual`, `automatic`) |
+| `phase-offset-monitor` | Phase offset monitoring on all inputs (see [Monitoring](Monitoring#phase-offset-monitor)) |
+| `phase-offset-avg-factor` | Phase offset averaging factor (see [Monitoring](Monitoring#averaging-factor)) |
+| `frequency-monitor` | Input frequency measurement (see [Monitoring](Monitoring#frequency-measurement)) |
 
 ## Lock Status
 
