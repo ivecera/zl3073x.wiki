@@ -31,13 +31,25 @@ configuration.
 
 ```
 # dpll pin show
-pin:
-  id 0 module-name zl3073x clock-id 0x008063fffe3a1234 \
-    package-label REF0 type ext frequency 10000000 \
-    capabilities priority-can-change state-can-change \
-    parent-device:
-      id 0 direction input prio 1 state selectable \
-        operstate active phase-offset 125 ffo-ppt -42
+pin id 0:
+  module-name: zl3073x
+  clock-id: 7278793238302745144
+  board-label: SyncE IN M1 CLK1
+  package-label: REF0P
+  type: synce-eth-port
+  frequency: 125000000 Hz
+  measured-frequency: 124999421.000 Hz
+  frequency-supported:
+    2500000 Hz
+    25000000 Hz
+    125000000 Hz
+  capabilities: 0x6 state-can-change priority-can-change
+  phase-adjust-min: -2147483648 ps
+  phase-adjust-max: 2147483647 ps
+  phase-adjust: 0 ps
+  parent-device:
+    id 0 direction input prio 0 state connected operstate active phase-offset 1996.000 ps fractional-frequency-offset 1 ppt
+    id 1 direction input prio 2 state disconnected operstate standby phase-offset -2085.000 ps
 ```
 
 Input pins report `package-label` as `REF<n>` (differential) or
@@ -45,7 +57,8 @@ Input pins report `package-label` as `REF<n>` (differential) or
 `OUT<n>P`, or `OUT<n>N`.
 
 If a `label` property is set in the device tree, it appears as
-`board-label`.
+`board-label`. A pin can have multiple `parent-device` entries when it is
+connected to more than one DPLL channel.
 
 ## Pin State
 
@@ -105,15 +118,14 @@ in Hz:
 ```
 # dpll pin show id 0
   ...
-  frequency 10000000
+  frequency: 10000000 Hz
   frequency-supported:
-    frequency-min 10000000 frequency-max 10000000
+    10000000 Hz
 
 # dpll pin set id 0 frequency 10000000
 ```
 
-The `frequency-supported` ranges show valid values. When min equals max,
-only that exact frequency is supported.
+The `frequency-supported` list shows valid values for the pin.
 
 ## Pin Operational State
 
@@ -130,7 +142,7 @@ Input pins report their operational state:
 # dpll pin show id 0
   ...
   parent-device:
-    id 0 direction input ... operstate active
+    id 0 direction input prio 0 state connected operstate active phase-offset 1996.000 ps fractional-frequency-offset 1 ppt
 ```
 
 The driver monitors input reference status every 500 ms and sends netlink
@@ -144,10 +156,10 @@ differences. The value is in picoseconds:
 ```
 # dpll pin show id 0
   ...
-  phase-adjust 0
-  phase-adjust-min -2147483648
-  phase-adjust-max 2147483647
-  phase-adjust-gran 3
+  phase-adjust-min: -2147483648 ps
+  phase-adjust-max: 2147483647 ps
+  phase-adjust-gran: 3 ps
+  phase-adjust: 0 ps
 
 # dpll pin set id 0 phase-adjust 500
 ```
@@ -172,10 +184,10 @@ Input embedded sync operates at 1 Hz with a fixed 25% duty cycle:
 ```
 # dpll pin show id 0
   ...
-  esync-frequency 1
+  esync-frequency: 1 Hz
   esync-frequency-supported:
-    esync-frequency-min 1 esync-frequency-max 1
-  esync-pulse 25
+    1 Hz
+  esync-pulse: 25 %
 ```
 
 ### Output Pins
@@ -185,11 +197,11 @@ Output embedded sync supports configurable frequency and pulse width:
 ```
 # dpll pin show id 3
   ...
-  esync-frequency 1
+  esync-frequency: 1 Hz
   esync-frequency-supported:
-    esync-frequency-min 1 esync-frequency-max 1
-    esync-frequency-min 10000 esync-frequency-max 10000
-  esync-pulse 50
+    1 Hz
+    10000 Hz
+  esync-pulse: 50 %
 
 # dpll pin set id 3 esync-frequency 1
 ```
@@ -230,11 +242,13 @@ rather than locked to an external reference.
 
 ```
 # dpll pin show id 30
-pin:
-  id 30 module-name zl3073x clock-id 0x008063fffe3a1234 \
-    package-label NCO type int-nco \
-    parent-device:
-      id 0 direction input state disconnected operstate no-signal
+pin id 30:
+  module-name: zl3073x
+  clock-id: 7278793238302745144
+  package-label: NCO
+  type: int-nco
+  parent-device:
+    id 0 direction input state disconnected operstate no-signal
 ```
 
 ### Entering NCO Mode
@@ -275,5 +289,6 @@ When entering NCO mode from a tracking state, the driver captures the
 current tracking frequency offset. When exiting NCO mode, the driver
 resets the time-of-day step to ensure clean state transition.
 
-The NCO pin also reports its own [fractional frequency offset](Monitoring#fractional-frequency-offset)
-relative to the DPLL.
+The NCO pin also reports the DPLL output
+[fractional frequency offset](Monitoring#fractional-frequency-offset) from
+nominal frequency while in NCO mode.
