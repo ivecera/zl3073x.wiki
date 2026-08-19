@@ -21,6 +21,13 @@ standard kernel interfaces.
 | `microchip,zl30734` | ZL30734 | 4             |
 | `microchip,zl30735` | ZL30735 | 5             |
 
+The driver also recognizes register-compatible parts from the ZL3064x
+line-card family at runtime:
+
+| Chip ID | Chip    | DPLL Channels | Notes |
+|:-------:|---------|:-------------:|-------|
+| 0x0E3B  | ZL30643 | 3             | Register-compatible with ZL30733 |
+
 All variants share the same input/output topology:
 
 - Up to **10 input references** (differential or single-ended)
@@ -41,6 +48,7 @@ The device connects via **SPI** or **I2C**.
 | Embedded sync | Embed low-frequency sync pulse into clock signal | [DPLL Pins](DPLL-Pins) |
 | Reference sync | Pair clock and sync inputs for sub-Hz locking | [DPLL Pins](DPLL-Pins) |
 | NCO mode | Numerically Controlled Oscillator for direct frequency steering | [DPLL Pins](DPLL-Pins) |
+| PTP clock | Per-channel PTP clock device with ToD, frequency and phase control | [PTP Clock](PTP-Clock) |
 | Phase offset | Per-input phase error measurement | [Monitoring](Monitoring) |
 | Frequency offset | Fractional frequency offset (FFO) readout | [Monitoring](Monitoring) |
 | Frequency measurement | Per-input measured frequency | [Monitoring](Monitoring) |
@@ -59,7 +67,7 @@ The device connects via **SPI** or **I2C**.
 | 7.0 | Device mode setting (switch between automatic/manual), MUX pin type, ACPI support |
 | 7.1 | Die temperature reporting, frequency monitoring, reference sync pairs, runtime DPLL channel count detection |
 | 7.2 | Pin operational state reporting, per-pin FFO |
-| 7.3 | NCO virtual input pin |
+| 7.3 | NCO virtual input pin, PTP clock per DPLL channel (ToD, adjtime, adjfine, adjphase), ZL30643 chip recognition |
 
 ## Kernel Configuration
 
@@ -76,7 +84,8 @@ CONFIG_ZL3073X_I2C=m
 CONFIG_ZL3073X_SPI=m
 ```
 
-The driver depends on `CONFIG_DPLL` and selects `CONFIG_NET_DEVLINK`.
+The driver depends on `CONFIG_DPLL` and `CONFIG_PTP_1588_CLOCK`, and
+selects `CONFIG_NET_DEVLINK`.
 
 ## Kernel Modules
 
